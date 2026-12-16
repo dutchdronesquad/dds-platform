@@ -431,10 +431,12 @@ test('an event detail exposes the ticket that covers its entire season', functio
     Event::factory()->published()->training()->for($season)->create([
         'title' => 'Tussenronde',
         'starts_at' => '2027-01-10 18:00:00',
+        'ends_at' => '2027-01-10 22:00:00',
     ]);
     Event::factory()->training()->for($season)->create([
         'title' => 'Nog niet aangekondigde ronde',
         'starts_at' => '2027-03-10 18:00:00',
+        'ends_at' => '2027-03-10 22:00:00',
     ]);
     SeasonTicket::factory()->available()->for($season)->create([
         'copy' => 'Toegang tot alle competitierondes.',
